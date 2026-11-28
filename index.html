@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinutzii  Gallery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Evita el parpadeo sin estilos mientras carga el CSS (que está abajo del todo) -->
+  <style>html { background: #0a0d17; } body { visibility: hidden; }</style>
+</head>
+<body class="locked">
+
+  <!-- ============================================================
+       CONTENIDO: pantalla de entrada, reproductor, menú y secciones
+       (más abajo: SCRIPT y, al final del todo, los ESTILOS)
+       ============================================================ -->
+
+  <!-- PANTALLA DE ENTRADA: el clic en Enter permite que empiece la música.
+       Para quitarla, borra este bloque y el código "PANTALLA DE ENTRADA" del script. -->
+  <div class="entrance" id="entrance" role="dialog" aria-modal="true" aria-label="Entrada">
+    <div class="brand brand--hero">Pinutzii · Gallery</div>
+    <button class="enter-btn" id="enter-btn" type="button">Enter</button>
+  </div>
+
+
+  <div class="page">
+
+    <header class="topbar">
+      <div class="brand">Pinutzii</div>
+
+      <label class="theme-toggle" for="dark-mode-switch">
+        <span class="switch">
+          <input type="checkbox" id="dark-mode-switch" aria-label="Cambiar entre modo oscuro y modo claro">
+          <span class="track"></span>
+          <span class="knob">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 18h6"/>
+              <path d="M10 21.5h4"/>
+              <path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.2.9 1.9V16h6v-.1c0-.7.3-1.4.9-1.9A6.5 6.5 0 0 0 12 2.5z"/>
+            </svg>
+          </span>
+        </span>
+      </label>
+    </header>
+
+    <!-- REPRODUCTOR: asoma por detrás del menú -->
+    <div class="player-wrap">
+      <div class="music-player" id="music-player">
+        <div class="disc" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+        </div>
+        <div class="player-meta">
+          <span class="np">Now Playing</span>
+          <span class="song">Favorite Song</span>
+        </div>
+        <button class="play-btn" id="play-btn" type="button" aria-label="Reproducir música">
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <input class="vol" id="volume-slider" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Volumen">
+        <audio id="audio-player" preload="metadata" loop>
+          <source src="music.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab" role="tab" id="tab1" data-tab="1" aria-controls="tabcontent1" aria-selected="true">After4D</button>
+      <button class="tab" role="tab" id="tab2" data-tab="2" aria-controls="tabcontent2" aria-selected="false" tabindex="-1">Exclusiv4d</button>
+      <button class="tab" role="tab" id="tab3" data-tab="3" aria-controls="tabcontent3" aria-selected="false" tabindex="-1">Halloween</button>
+      <button class="tab" role="tab" id="tab4" data-tab="4" aria-controls="tabcontent4" aria-selected="false" tabindex="-1">Christmas</button>
+      <button class="tab" role="tab" id="tab5" data-tab="5" aria-controls="tabcontent5" aria-selected="false" tabindex="-1">After Dj</button>
+      <button class="tab" role="tab" id="tab6" data-tab="6" aria-controls="tabcontent6" aria-selected="false" tabindex="-1">BT3D</button>
+      <button class="tab" role="tab" id="tab7" data-tab="7" aria-controls="tabcontent7" aria-selected="false" tabindex="-1">Pcback</button>
+      <button class="tab" role="tab" id="tab8" data-tab="8" aria-controls="tabcontent8" aria-selected="false" tabindex="-1">Pstyle</button>
+      <button class="tab" role="tab" id="tab9" data-tab="9" aria-controls="tabcontent9" aria-selected="false" tabindex="-1">Pcback Easter</button>
+      <button class="tab" role="tab" id="tab10" data-tab="10" aria-controls="tabcontent10" aria-selected="false" tabindex="-1">Pcback Winter</button>
+      <button class="tab" role="tab" id="tab11" data-tab="11" aria-controls="tabcontent11" aria-selected="false" tabindex="-1">Pcback Halloween</button>
+      <button class="tab" role="tab" id="tab12" data-tab="12" aria-controls="tabcontent12" aria-selected="false" tabindex="-1">Gif3D</button>
+
+    </nav>
+
+    <main>
+
+      <!-- TAB 1: GIF -->
+      <section id="tabcontent1" class="panel" role="tabpanel" aria-labelledby="tab1">
+        <!-- Para añadir uno: copia una línea de <figure>, cambia el archivo (src) y el número (alt y figcaption). Archivos de esta sección: 1.gif, 2.gif... -->
+        <div class="grid grid--gif">
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="1.gif" alt="GIF 1"></div><figcaption>GIF 1</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="2.gif" alt="GIF 2"></div><figcaption>GIF 2</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="3.gif" alt="GIF 3"></div><figcaption>GIF 3</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="4.gif" alt="GIF 4"></div><figcaption>GIF 4</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="5.gif" alt="GIF 5"></div><figcaption>GIF 5</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="6.gif" alt="GIF 6"></div><figcaption>GIF 6</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="7.gif" alt="GIF 7"></div><figcaption>GIF 7</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="8.gif" alt="GIF 8"></div><figcaption>GIF 8</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="9.gif" alt="GIF 9"></div><figcaption>GIF 9</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="10.gif" alt="GIF 10"></div><figcaption>GIF 10</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="11.gif" alt="GIF 11"></div><figcaption>GIF 11</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="12.gif" alt="GIF 12"></div><figcaption>GIF 12</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="13.gif" alt="GIF 13"></div><figcaption>GIF 13</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="14.gif" alt="GIF 14"></div><figcaption>GIF 14</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="15.gif" alt="GIF 15"></div><figcaption>GIF 15</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="16.gif" alt="GIF 16"></div><figcaption>GIF 16</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="17.gif" alt="GIF 17"></div><figcaption>GIF 17</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="18.gif" alt="GIF 18"></div><figcaption>GIF 18</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="19.gif" alt="GIF 19"></div><figcaption>GIF 19</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="20.gif" alt="GIF 20"></div><figcaption>GIF 20</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="21.gif" alt="GIF 21"></div><figcaption>GIF 21</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="22.gif" alt="GIF 22"></div><figcaption>GIF 22</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="23.gif" alt="GIF 23"></div><figcaption>GIF 23</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="24.gif" alt="GIF 24"></div><figcaption>GIF 24</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="25.gif" alt="GIF 25"></div><figcaption>GIF 25</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="26.gif" alt="GIF 26"></div><figcaption>GIF 26</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="27.gif" alt="GIF 27"></div><figcaption>GIF 27</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="28.gif" alt="GIF 28"></div><figcaption>GIF 28</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="29.gif" alt="GIF 29"></div><figcaption>GIF 29</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="30.gif" alt="GIF 30"></div><figcaption>GIF 30</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="31.gif" alt="GIF 31"></div><figcaption>GIF 31</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="32.gif" alt="GIF 32"></div><figcaption>GIF 32</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="33.gif" alt="GIF 33"></div><figcaption>GIF 33</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="34.gif" alt="GIF 34"></div><figcaption>GIF 34</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="35.gif" alt="GIF 35"></div><figcaption>GIF 35</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="36.gif" alt="GIF 36"></div><figcaption>GIF 36</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="37.gif" alt="GIF 37"></div><figcaption>GIF 37</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="38.gif" alt="GIF 38"></div><figcaption>GIF 38</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="39.gif" alt="GIF 39"></div><figcaption>GIF 39</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="40.gif" alt="GIF 40"></div><figcaption>GIF 40</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="41.gif" alt="GIF 41"></div><figcaption>GIF 41</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="42.gif" alt="GIF 42"></div><figcaption>GIF 42</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="43.gif" alt="GIF 43"></div><figcaption>GIF 43</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="44.gif" alt="GIF 44"></div><figcaption>GIF 44</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="45.gif" alt="GIF 45"></div><figcaption>GIF 45</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="46.gif" alt="GIF 46"></div><figcaption>GIF 46</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="47.gif" alt="GIF 47"></div><figcaption>GIF 47</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="48.gif" alt="GIF 48"></div><figcaption>GIF 48</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="49.gif" alt="GIF 49"></div><figcaption>GIF 49</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="50.gif" alt="GIF 50"></div><figcaption>GIF 50</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="51.gif" alt="GIF 51"></div><figcaption>GIF 51</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="52.gif" alt="GIF 52"></div><figcaption>GIF 52</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="53.gif" alt="GIF 53"></div><figcaption>GIF 53</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="54.gif" alt="GIF 54"></div><figcaption>GIF 54</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="55.gif" alt="GIF 55"></div><figcaption>GIF 55</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="56.gif" alt="GIF 56"></div><figcaption>GIF 56</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="57.gif" alt="GIF 57"></div><figcaption>GIF 57</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="58.gif" alt="GIF 58"></div><figcaption>GIF 58</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="59.gif" alt="GIF 59"></div><figcaption>GIF 59</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="60.gif" alt="GIF 60"></div><figcaption>GIF 60</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="61.gif" alt="GIF 61"></div><figcaption>GIF 61</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="62.gif" alt="GIF 62"></div><figcaption>GIF 62</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="63.gif" alt="GIF 63"></div><figcaption>GIF 63</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="64.gif" alt="GIF 64"></div><figcaption>GIF 64</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="65.gif" alt="GIF 65"></div><figcaption>GIF 65</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="66.gif" alt="GIF 66"></div><figcaption>GIF 66</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="67.gif" alt="GIF 67"></div><figcaption>GIF 67</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="68.gif" alt="GIF 68"></div><figcaption>GIF 68</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="69.gif" alt="GIF 69"></div><figcaption>GIF 69</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="70.gif" alt="GIF 70"></div><figcaption>GIF 70</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="71.gif" alt="GIF 71"></div><figcaption>GIF 71</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="72.gif" alt="GIF 72"></div><figcaption>GIF 72</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="73.gif" alt="GIF 73"></div><figcaption>GIF 73</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="74.gif" alt="GIF 74"></div><figcaption>GIF 74</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="75.gif" alt="GIF 75"></div><figcaption>GIF 75</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="76.gif" alt="GIF 76"></div><figcaption>GIF 76</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="77.gif" alt="GIF 77"></div><figcaption>GIF 77</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="78.gif" alt="GIF 78"></div><figcaption>GIF 78</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="79.gif" alt="GIF 79"></div><figcaption>GIF 79</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="80.gif" alt="GIF 80"></div><figcaption>GIF 80</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="81.gif" alt="GIF 81"></div><figcaption>GIF 81</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="82.gif" alt="GIF 82"></div><figcaption>GIF 82</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="83.gif" alt="GIF 83"></div><figcaption>GIF 83</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="84.gif" alt="GIF 84"></div><figcaption>GIF 84</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="85.gif" alt="GIF 85"></div><figcaption>GIF 85</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="86.gif" alt="GIF 86"></div><figcaption>GIF 86</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="87.gif" alt="GIF 87"></div><figcaption>GIF 87</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="88.gif" alt="GIF 88"></div><figcaption>GIF 88</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="89.gif" alt="GIF 89"></div><figcaption>GIF 89</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="90.gif" alt="GIF 90"></div><figcaption>GIF 90</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="91.gif" alt="GIF 91"></div><figcaption>GIF 91</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="92.gif" alt="GIF 92"></div><figcaption>GIF 92</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="93.gif" alt="GIF 93"></div><figcaption>GIF 93</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="94.gif" alt="GIF 94"></div><figcaption>GIF 94</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="95.gif" alt="GIF 95"></div><figcaption>GIF 95</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="96.gif" alt="GIF 96"></div><figcaption>GIF 96</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="97.gif" alt="GIF 97"></div><figcaption>GIF 97</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="98.gif" alt="GIF 98"></div><figcaption>GIF 98</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="99.gif" alt="GIF 99"></div><figcaption>GIF 99</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="100.gif" alt="GIF 100"></div><figcaption>GIF 100</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="101.gif" alt="GIF 101"></div><figcaption>GIF 101</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="102.gif" alt="GIF 102"></div><figcaption>GIF 102</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="103.gif" alt="GIF 103"></div><figcaption>GIF 103</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="104.gif" alt="GIF 104"></div><figcaption>GIF 104</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="105.gif" alt="GIF 105"></div><figcaption>GIF 105</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="106.gif" alt="GIF 106"></div><figcaption>GIF 106</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="107.gif" alt="GIF 107"></div><figcaption>GIF 107</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="108.gif" alt="GIF 108"></div><figcaption>GIF 108</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="109.gif" alt="GIF 109"></div><figcaption>GIF 109</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="110.gif" alt="GIF 110"></div><figcaption>GIF 110</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="111.gif" alt="GIF 111"></div><figcaption>GIF 111</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="112.gif" alt="GIF 112"></div><figcaption>GIF 112</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="113.gif" alt="GIF 113"></div><figcaption>GIF 113</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="114.gif" alt="GIF 114"></div><figcaption>GIF 114</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="115.gif" alt="GIF 115"></div><figcaption>GIF 115</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="116.gif" alt="GIF 116"></div><figcaption>GIF 116</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="117.gif" alt="GIF 117"></div><figcaption>GIF 117</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="118.gif" alt="GIF 118"></div><figcaption>GIF 118</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="119.gif" alt="GIF 119"></div><figcaption>GIF 119</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="120.gif" alt="GIF 120"></div><figcaption>GIF 120</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="121.gif" alt="GIF 121"></div><figcaption>GIF 121</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="122.gif" alt="GIF 122"></div><figcaption>GIF 122</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="123.gif" alt="GIF 123"></div><figcaption>GIF 123</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="124.gif" alt="GIF 124"></div><figcaption>GIF 124</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="125.gif" alt="GIF 125"></div><figcaption>GIF 125</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="126.gif" alt="GIF 126"></div><figcaption>GIF 126</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="127.gif" alt="GIF 127"></div><figcaption>GIF 127</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="128.gif" alt="GIF 128"></div><figcaption>GIF 128</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="129.gif" alt="GIF 129"></div><figcaption>GIF 129</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="130.gif" alt="GIF 130"></div><figcaption>GIF 130</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="131.gif" alt="GIF 131"></div><figcaption>GIF 131</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="132.gif" alt="GIF 132"></div><figcaption>GIF 132</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="133.gif" alt="GIF 133"></div><figcaption>GIF 133</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="134.gif" alt="GIF 134"></div><figcaption>GIF 134</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="135.gif" alt="GIF 135"></div><figcaption>GIF 135</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="136.gif" alt="GIF 136"></div><figcaption>GIF 136</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="137.gif" alt="GIF 137"></div><figcaption>GIF 137</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="138.gif" alt="GIF 138"></div><figcaption>GIF 138</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="139.gif" alt="GIF 139"></div><figcaption>GIF 139</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="140.gif" alt="GIF 140"></div><figcaption>GIF 140</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="141.gif" alt="GIF 141"></div><figcaption>GIF 141</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="142.gif" alt="GIF 142"></div><figcaption>GIF 142</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="143.gif" alt="GIF 143"></div><figcaption>GIF 143</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="144.gif" alt="GIF 144"></div><figcaption>GIF 144</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="145.gif" alt="GIF 145"></div><figcaption>GIF 145</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="146.gif" alt="GIF 146"></div><figcaption>GIF 146</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="147.gif" alt="GIF 147"></div><figcaption>GIF 147</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="148.gif" alt="GIF 148"></div><figcaption>GIF 148</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="149.gif" alt="GIF 149"></div><figcaption>GIF 149</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="150.gif" alt="GIF 150"></div><figcaption>GIF 150</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="151.gif" alt="GIF 151"></div><figcaption>GIF 151</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="152.gif" alt="GIF 152"></div><figcaption>GIF 152</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="153.gif" alt="GIF 153"></div><figcaption>GIF 153</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="154.gif" alt="GIF 154"></div><figcaption>GIF 154</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="155.gif" alt="GIF 155"></div><figcaption>GIF 155</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="156.gif" alt="GIF 156"></div><figcaption>GIF 156</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="157.gif" alt="GIF 157"></div><figcaption>GIF 157</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="158.gif" alt="GIF 158"></div><figcaption>GIF 158</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="159.gif" alt="GIF 159"></div><figcaption>GIF 159</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="160.gif" alt="GIF 160"></div><figcaption>GIF 160</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="161.gif" alt="GIF 161"></div><figcaption>GIF 161</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="162.gif" alt="GIF 162"></div><figcaption>GIF 162</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="163.gif" alt="GIF 163"></div><figcaption>GIF 163</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="164.gif" alt="GIF 164"></div><figcaption>GIF 164</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="165.gif" alt="GIF 165"></div><figcaption>GIF 165</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="166.gif" alt="GIF 166"></div><figcaption>GIF 166</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="167.gif" alt="GIF 167"></div><figcaption>GIF 167</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="168.gif" alt="GIF 168"></div><figcaption>GIF 168</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="169.gif" alt="GIF 169"></div><figcaption>GIF 169</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="170.gif" alt="GIF 170"></div><figcaption>GIF 170</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="171.gif" alt="GIF 171"></div><figcaption>GIF 171</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="172.gif" alt="GIF 172"></div><figcaption>GIF 172</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="173.gif" alt="GIF 173"></div><figcaption>GIF 173</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="174.gif" alt="GIF 174"></div><figcaption>GIF 174</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="175.gif" alt="GIF 175"></div><figcaption>GIF 175</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="176.gif" alt="GIF 176"></div><figcaption>GIF 176</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="177.gif" alt="GIF 177"></div><figcaption>GIF 177</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="178.gif" alt="GIF 178"></div><figcaption>GIF 178</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="179.gif" alt="GIF 179"></div><figcaption>GIF 179</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="180.gif" alt="GIF 180"></div><figcaption>GIF 180</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="181.gif" alt="GIF 181"></div><figcaption>GIF 181</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="182.gif" alt="GIF 182"></div><figcaption>GIF 182</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="183.gif" alt="GIF 183"></div><figcaption>GIF 183</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="184.gif" alt="GIF 184"></div><figcaption>GIF 184</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="185.gif" alt="GIF 185"></div><figcaption>GIF 185</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="186.gif" alt="GIF 186"></div><figcaption>GIF 186</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="187.gif" alt="GIF 187"></div><figcaption>GIF 187</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="188.gif" alt="GIF 188"></div><figcaption>GIF 188</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="189.gif" alt="GIF 189"></div><figcaption>GIF 189</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="190.gif" alt="GIF 190"></div><figcaption>GIF 190</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="191.gif" alt="GIF 191"></div><figcaption>GIF 191</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="192.gif" alt="GIF 192"></div><figcaption>GIF 192</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="193.gif" alt="GIF 193"></div><figcaption>GIF 193</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="194.gif" alt="GIF 194"></div><figcaption>GIF 194</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="195.gif" alt="GIF 195"></div><figcaption>GIF 195</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="196.gif" alt="GIF 195"></div><figcaption>GIF 196</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="197.gif" alt="GIF 195"></div><figcaption>GIF 197</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="198.gif" alt="GIF 195"></div><figcaption>GIF 198</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="199.gif" alt="GIF 195"></div><figcaption>GIF 199</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="200.gif" alt="GIF 195"></div><figcaption>GIF 200</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- TAB 2: EXCLUSIV -->
+      <section id="tabcontent2" class="panel" role="tabpanel" aria-labelledby="tab2" hidden>
+        <!-- Para añadir uno: copia una línea de <figure>, cambia el archivo (src) y el número (alt y figcaption). Imágenes de relleno: sustitúyelas por las tuyas -->
+        <div class="grid grid--gif">
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex1.gif" alt="Ex 1"></div><figcaption>Ex 1</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex2.gif" alt="Ex 2"></div><figcaption>Ex 2</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex3.gif" alt="Ex 3"></div><figcaption>Ex 3</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex4.gif" alt="Ex 4"></div><figcaption>Ex 4</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex5.gif" alt="Ex 5"></div><figcaption>Ex 5</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex6.gif" alt="Ex 6"></div><figcaption>Ex 6</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex7.gif" alt="Ex 7"></div><figcaption>Ex 7</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex8.gif" alt="Ex 8"></div><figcaption>Ex 8</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex9.gif" alt="Ex 9"></div><figcaption>Ex 9</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex10.gif" alt="Ex 10"></div><figcaption>Ex 10</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex11.gif" alt="Ex 11"></div><figcaption>Ex 11</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex12.gif" alt="Ex 12"></div><figcaption>Ex 12</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex13.gif" alt="Ex 13"></div><figcaption>Ex 13</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex14.gif" alt="Ex 14"></div><figcaption>Ex 14</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex15.gif" alt="Ex 15"></div><figcaption>Ex 15</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex16.gif" alt="Ex 16"></div><figcaption>Ex 16</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex17.gif" alt="Ex 17"></div><figcaption>Ex 17</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex18.gif" alt="Ex 18"></div><figcaption>Ex 18</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex19.gif" alt="Ex 19"></div><figcaption>Ex 19</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex20.gif" alt="Ex 20"></div><figcaption>Ex 20</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex21.gif" alt="Ex 21"></div><figcaption>Ex 21</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex22.gif" alt="Ex 22"></div><figcaption>Ex 22</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex23.gif" alt="Ex 23"></div><figcaption>Ex 23</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex24.gif" alt="Ex 24"></div><figcaption>Ex 24</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex25.gif" alt="Ex 25"></div><figcaption>Ex 25</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex26.gif" alt="Ex 26"></div><figcaption>Ex 26</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex27.gif" alt="Ex 27"></div><figcaption>Ex 27</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex28.gif" alt="Ex 28"></div><figcaption>Ex 28</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex29.gif" alt="Ex 29"></div><figcaption>Ex 29</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex30.gif" alt="Ex 30"></div><figcaption>Ex 30</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex31.gif" alt="Ex 31"></div><figcaption>Ex 31</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex32.gif" alt="Ex 32"></div><figcaption>Ex 32</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex33.gif" alt="Ex 33"></div><figcaption>Ex 33</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex34.gif" alt="Ex 34"></div><figcaption>Ex 34</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex35.gif" alt="Ex 35"></div><figcaption>Ex 35</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex36.gif" alt="Ex 36"></div><figcaption>Ex 36</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex37.gif" alt="Ex 37"></div><figcaption>Ex 37</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex38.gif" alt="Ex 38"></div><figcaption>Ex 38</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex39.gif" alt="Ex 39"></div><figcaption>Ex 39</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex40.gif" alt="Ex 40"></div><figcaption>Ex 40</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex41.gif" alt="Ex 41"></div><figcaption>Ex 41</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex42.gif" alt="Ex 42"></div><figcaption>Ex 42</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex43.gif" alt="Ex 43"></div><figcaption>Ex 43</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex44.gif" alt="Ex 44"></div><figcaption>Ex 44</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex45.gif" alt="Ex 45"></div><figcaption>Ex 45</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex46.gif" alt="Ex 46"></div><figcaption>Ex 46</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex47.gif" alt="Ex 47"></div><figcaption>Ex 47</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex48.gif" alt="Ex 48"></div><figcaption>Ex 48</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex49.gif" alt="Ex 49"></div><figcaption>Ex 49</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex50.gif" alt="Ex 50"></div><figcaption>Ex 50</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex51.gif" alt="Ex 51"></div><figcaption>Ex 51</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex52.gif" alt="Ex 52"></div><figcaption>Ex 52</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex53.gif" alt="Ex 53"></div><figcaption>Ex 53</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex54.gif" alt="Ex 54"></div><figcaption>Ex 54</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex55.gif" alt="Ex 55"></div><figcaption>Ex 55</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex56.gif" alt="Ex 56"></div><figcaption>Ex 56</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex57.gif" alt="Ex 57"></div><figcaption>Ex 57</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex58.gif" alt="Ex 58"></div><figcaption>Ex 58</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex59.gif" alt="Ex 59"></div><figcaption>Ex 59</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex60.gif" alt="Ex 60"></div><figcaption>Ex 60</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex61.gif" alt="Ex 61"></div><figcaption>Ex 61</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Ex62.gif" alt="Ex 62"></div><figcaption>Ex 62</figcaption></figure>
+      
+         </div>
+      </section>
+
+       <!-- TAB 3: GIF Halloween -->
+      <section id="tabcontent3" class="panel" role="tabpanel" aria-labelledby="tab3" hidden>
+        <!-- Para añadir uno: copia una línea de <figure>, cambia el archivo (src) y el número (alt y figcaption). Imágenes de relleno: sustitúyelas por las tuyas -->
+        <div class="grid grid--gif">
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif1.gif" alt="GIF Halloween 1"></div><figcaption>GIF Halloween 1</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif2.gif" alt="GIF Halloween 2"></div><figcaption>GIF Halloween 2</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif3.gif" alt="GIF Halloween 3"></div><figcaption>GIF Halloween 3</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif4.gif" alt="GIF Halloween 4"></div><figcaption>GIF Halloween 4</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif5.gif" alt="GIF Halloween 5"></div><figcaption>GIF Halloween 5</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif6.gif" alt="GIF Halloween 6"></div><figcaption>GIF Halloween 6</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif7.gif" alt="GIF Halloween 7"></div><figcaption>GIF Halloween 7</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif8.gif" alt="GIF Halloween 8"></div><figcaption>GIF Halloween 8</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif9.gif" alt="GIF Halloween 9"></div><figcaption>GIF Halloween 9</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif10.gif" alt="GIF Halloween 10"></div><figcaption>GIF Halloween 10</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif11.gif" alt="GIF Halloween 11"></div><figcaption>GIF Halloween 11</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif12.gif" alt="GIF Halloween 12"></div><figcaption>GIF Halloween 12</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif13.gif" alt="GIF Halloween 13"></div><figcaption>GIF Halloween 13</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif14.gif" alt="GIF Halloween 14"></div><figcaption>GIF Halloween 14</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif15.gif" alt="GIF Halloween 15"></div><figcaption>GIF Halloween 15</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif16.gif" alt="GIF Halloween 16"></div><figcaption>GIF Halloween 16</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif17.gif" alt="GIF Halloween 17"></div><figcaption>GIF Halloween 17</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif18.gif" alt="GIF Halloween 18"></div><figcaption>GIF Halloween 18</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif19.gif" alt="GIF Halloween 19"></div><figcaption>GIF Halloween 19</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif20.gif" alt="GIF Halloween 20"></div><figcaption>GIF Halloween 20</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif21.gif" alt="GIF Halloween 21"></div><figcaption>GIF Halloween 21</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif22.gif" alt="GIF Halloween 22"></div><figcaption>GIF Halloween 22</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif23.gif" alt="GIF Halloween 23"></div><figcaption>GIF Halloween 23</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif24.gif" alt="GIF Halloween 24"></div><figcaption>GIF Halloween 24</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif25.gif" alt="GIF Halloween 25"></div><figcaption>GIF Halloween 25</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif26.gif" alt="GIF Halloween 26"></div><figcaption>GIF Halloween 26</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif27.gif" alt="GIF Halloween 27"></div><figcaption>GIF Halloween 27</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif28.gif" alt="GIF Halloween 28"></div><figcaption>GIF Halloween 28</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif29.gif" alt="GIF Halloween 29"></div><figcaption>GIF Halloween 29</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif30.gif" alt="GIF Halloween 30"></div><figcaption>GIF Halloween 30</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif31.gif" alt="GIF Halloween 31"></div><figcaption>GIF Halloween 31</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif32.gif" alt="GIF Halloween 32"></div><figcaption>GIF Halloween 32</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif33.gif" alt="GIF Halloween 33"></div><figcaption>GIF Halloween 33</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif34.gif" alt="GIF Halloween 34"></div><figcaption>GIF Halloween 34</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif35.gif" alt="GIF Halloween 35"></div><figcaption>GIF Halloween 35</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif36.gif" alt="GIF Halloween 36"></div><figcaption>GIF Halloween 36</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif37.gif" alt="GIF Halloween 37"></div><figcaption>GIF Halloween 37</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif38.gif" alt="GIF Halloween 38"></div><figcaption>GIF Halloween 38</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="halloweengif39.gif" alt="GIF Halloween 39"></div><figcaption>GIF Halloween 39</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- TAB 4: Christmas -->
+      <section id="tabcontent4" class="panel" role="tabpanel" aria-labelledby="tab4" hidden>
+        <!-- Para añadir uno: copia una línea de <figure>, cambia el archivo (src) y el número (alt y figcaption). Imágenes de relleno: sustitúyelas por las tuyas -->
+        <div class="grid grid--gif">
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas1.gif" alt="Xmas 1"></div><figcaption>Xmas 1</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas2.gif" alt="Xmas 2"></div><figcaption>Xmas 2</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas3.gif" alt="Xmas 3"></div><figcaption>Xmas 3</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas4.gif" alt="Xmas 4"></div><figcaption>Xmas 4</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas5.gif" alt="Xmas 5"></div><figcaption>Xmas 5</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas6.gif" alt="Xmas 6"></div><figcaption>Xmas 6</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas7.gif" alt="Xmas 7"></div><figcaption>Xmas 7</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas8.gif" alt="Xmas 8"></div><figcaption>Xmas 8</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas9.gif" alt="Xmas 9"></div><figcaption>Xmas 9</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas10.gif" alt="Xmas 10"></div><figcaption>Xmas 10</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas11.gif" alt="Xmas 11"></div><figcaption>Xmas 11</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas12.gif" alt="Xmas 12"></div><figcaption>Xmas 12</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas13.gif" alt="Xmas 13"></div><figcaption>Xmas 13</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas14.gif" alt="Xmas 14"></div><figcaption>Xmas 14</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas15.gif" alt="Xmas 15"></div><figcaption>Xmas 15</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas16.gif" alt="Xmas 16"></div><figcaption>Xmas 16</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas17.gif" alt="Xmas 17"></div><figcaption>Xmas 17</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas18.gif" alt="Xmas 18"></div><figcaption>Xmas 18</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas19.gif" alt="Xmas 19"></div><figcaption>Xmas 19</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas20.gif" alt="Xmas 20"></div><figcaption>Xmas 20</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas21.gif" alt="Xmas 21"></div><figcaption>Xmas 21</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas22.gif" alt="Xmas 22"></div><figcaption>Xmas 22</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas23.gif" alt="Xmas 23"></div><figcaption>Xmas 23</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas24.gif" alt="Xmas 24"></div><figcaption>Xmas 24</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas25.gif" alt="Xmas 25"></div><figcaption>Xmas 25</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas26.gif" alt="Xmas 26"></div><figcaption>Xmas 26</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas27.gif" alt="Xmas 27"></div><figcaption>Xmas 27</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas28.gif" alt="Xmas 28"></div><figcaption>Xmas 28</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas29.gif" alt="Xmas 29"></div><figcaption>Xmas 29</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas30.gif" alt="Xmas 30"></div><figcaption>Xmas 30</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas31.gif" alt="Xmas 31"></div><figcaption>Xmas 31</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas32.gif" alt="Xmas 32"></div><figcaption>Xmas 32</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas33.gif" alt="Xmas 33"></div><figcaption>Xmas 33</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas34.gif" alt="Xmas 34"></div><figcaption>Xmas 34</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas35.gif" alt="Xmas 35"></div><figcaption>Xmas 35</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Xmas36.gif" alt="Xmas 36"></div><figcaption>Xmas 36</figcaption></figure>
+          
+        </div>
+      </section>
+
+      <!-- TAB 5: GIF Dj -->
+      <section id="tabcontent5" class="panel" role="tabpanel" aria-labelledby="tab5" hidden>
+        <!-- Para añadir uno: copia una línea de <figure>, cambia el archivo (src) y el número (alt y figcaption). Imágenes de relleno: sustitúyelas por las tuyas -->
+        <div class="grid grid--gif">
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj1.gif" alt="Dj 1"></div><figcaption>Dj 1</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj2.gif" alt="Dj 2"></div><figcaption>Dj 2</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj3.gif" alt="Dj 3"></div><figcaption>Dj 3</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj4.gif" alt="Dj 4"></div><figcaption>Dj 4</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj5.gif" alt="Dj 5"></div><figcaption>Dj 5</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj6.gif" alt="Dj 6"></div><figcaption>Dj 6</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj7.gif" alt="Dj 7"></div><figcaption>Dj 7</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj8.gif" alt="Dj 8"></div><figcaption>Dj 8</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj9.gif" alt="Dj 9"></div><figcaption>Dj 9</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj10.gif" alt="Dj 10"></div><figcaption>Dj 10</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj11.gif" alt="Dj 11"></div><figcaption>Dj 11</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="Dj12.gif" alt="Dj 12"></div><figcaption>Dj 12</figcaption></figure>
+        </div>
+      </section>
